@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C2 Dashboard</title>
+    <link rel="stylesheet" href="/static/css/dashboard.css?v=5">
+    <script src="/static/js/vendor/socket.io.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 C2 Command & Control</h1>
+            <div class="status">
+                <span id="connection-status" class="badge badge-success">ONLINE</span>
+                <span id="device-count" class="badge">0 Devices</span>
+            </div>
+        </header>
+
+        <div class="dashboard-grid">
+            <!-- Devices Panel -->
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>📱 Active Devices</h2>
+                </div>
+                <div class="panel-body">
+                    <div id="devices-list" class="devices-list">
+                        <p class="empty-state">No devices connected</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Command Panel -->
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>⚡ Quick Actions</h2>
+                </div>
+                <div class="panel-body">
+                    <div class="command-grid">
+                        <button class="cmd-btn" data-action="get_location">📍 Get Location</button>
+                        <button class="cmd-btn" data-action="capture_photo_front">📷 Front Camera</button>
+                        <button class="cmd-btn" data-action="capture_photo_back">📷 Rear Camera</button>
+                        <button class="cmd-btn" data-action="record_audio">🎤 Record Audio (60s)</button>
+                        <button class="cmd-btn" data-action="screenshot">🖥️ Screenshot</button>
+                        <button class="cmd-btn" data-action="collect_all">🔄 Collect All</button>
+                    </div>
+                    <div class="selected-device">
+                        <small>Selected: <span id="selected-device-id">None</span></small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live Feed Panel -->
+            <div class="panel panel-full">
+                <div class="panel-header">
+                    <h2>📡 Live Telemetry Feed</h2>
+                    <button id="clear-feed" class="btn-small">Clear</button>
+                </div>
+                <div class="panel-body">
+                    <div id="telemetry-feed" class="telemetry-feed"></div>
+                </div>
+            </div>
+
+            <!-- Loot Browser Panel -->
+            <div class="panel panel-full">
+                <div class="panel-header">
+                    <h2>💾 Loot Browser</h2>
+                </div>
+                <div class="panel-body">
+                    <div class="loot-tabs">
+                        <button class="tab-btn active" data-category="gps">GPS</button>
+                        <button class="tab-btn" data-category="audio">Audio</button>
+                        <button class="tab-btn" data-category="photos">Photos</button>
+                        <button class="tab-btn" data-category="screenshots">Screenshots</button>
+                        <button class="tab-btn" data-category="sms">SMS</button>
+                        <button class="tab-btn" data-category="calls">Calls</button>
+                        <button class="tab-btn" data-category="contacts">Contacts</button>
+                        <button class="tab-btn" data-category="logs">Logs</button>
+                    </div>
+                    <div id="loot-content" class="loot-content">
+                        <p class="empty-state">Select a category to view loot</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/dashboard.js?v=5"></script>
+</body>
+</html>

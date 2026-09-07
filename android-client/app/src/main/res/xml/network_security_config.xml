@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Allow cleartext (HTTP) traffic to C2 server -->
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">10.209.21.146</domain>
+    </domain-config>
+    
+    <!-- For testing, also allow all cleartext traffic -->
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

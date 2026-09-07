@@ -1,0 +1,75 @@
+# Sensitive Data - DO NOT COMMIT
+c2-server/loot/**/*
+!c2-server/loot/.gitkeep
+*.jpg
+*.jpeg
+*.png
+*.mp3
+*.wav
+*.mp4
+*.json
+
+# Keep directory structure but ignore content
+c2-server/loot/gps/*.json
+c2-server/loot/photos/*
+c2-server/loot/audio/*
+c2-server/loot/screenshots/*
+c2-server/loot/sms/*.json
+c2-server/loot/calls/*.json
+c2-server/loot/contacts/*.json
+c2-server/loot/logs/*.json
+c2-server/loot/files/*
+
+# Android build files
+android-client/.gradle/
+android-client/build/
+android-client/app/build/
+android-client/.idea/
+android-client/local.properties
+android-client/*.iml
+android-client/.DS_Store
+android-client/captures/
+android-client/.externalNativeBuild/
+android-client/.cxx/
+*.apk
+*.ap_
+*.dex
+*.class
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+*.egg-info/
+dist/
+build/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS
+Thumbs.db
+Desktop.ini
+
+# Personal configuration
+config.local.py
+.env
+secrets.py
+
+# APK files on desktop
+/Users/deepak/Desktop/*.apk
